@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>С Днём Рождения, Мамочка! 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #D9517E;
+      --blush:   #F7C5D5;
+      --cream:   #FFF8F0;
+      --gold:    #C8963E;
+      --deep:    #2A1A28;
+      --soft:    #7A4F6D;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      font-family: 'Raleway', sans-serif;
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+
+    /* ── PETALS ── */
+    .petals {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    }
+    .petal {
+      position: absolute;
+      top: -60px;
+      width: 18px; height: 22px;
+      border-radius: 50% 0 50% 0;
+      opacity: 0.7;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0)   rotate(0deg)   translateX(0); opacity: .8; }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(60px); opacity: 0; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 1;
+      background: radial-gradient(ellipse at 50% 0%, #f9dde8 0%, var(--cream) 70%);
+    }
+
+    .eyebrow {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 300;
+      font-size: clamp(.75rem, 2vw, .9rem);
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1.2rem;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 9vw, 7rem);
+      line-height: 1.05;
+      color: var(--rose);
+      animation: fadeUp .9s .15s ease both;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      color: var(--soft);
+      margin-top: 1rem;
+      animation: fadeUp 1s .3s ease both;
+    }
+
+    .heart-divider {
+      margin: 2.5rem auto;
+      font-size: 2rem;
+      animation: pulse 2s ease infinite, fadeUp 1s .45s ease both;
+      display: block;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.2); }
+    }
+
+    .hero-msg {
+      max-width: 580px;
+      font-size: clamp(.95rem, 2.2vw, 1.15rem);
+      line-height: 1.85;
+      color: var(--soft);
+      animation: fadeUp 1s .55s ease both;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      font-size: .72rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      opacity: .6;
+      animation: bounce 2s ease infinite;
+    }
+    .scroll-hint svg { width: 20px; height: 20px; fill: none; stroke: var(--rose); stroke-width: 2; }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative; z-index: 1;
+    }
+
+    /* ── WISHES ── */
+    .wishes {
+      padding: 6rem 1.5rem;
+      background: linear-gradient(180deg, var(--cream) 0%, #fce8f0 100%);
+      text-align: center;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      color: var(--rose);
+      margin-bottom: 3rem;
+    }
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.6rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .wish-card {
+      background: #fff;
+      border: 1px solid var(--blush);
+      border-radius: 18px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 6px 30px rgba(217,81,126,.08);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .wish-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 40px rgba(217,81,126,.15);
+    }
+    .wish-icon { font-size: 2.4rem; margin-bottom: .8rem; display: block; }
+    .wish-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--rose);
+      margin-bottom: .5rem;
+    }
+    .wish-card p {
+      font-size: .9rem;
+      line-height: 1.7;
+      color: var(--soft);
+    }
+
+    /* ── LETTER ── */
+    .letter {
+      padding: 6rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      background: var(--cream);
+    }
+    .letter-inner {
+      max-width: 660px;
+      width: 100%;
+      background: #fff;
+      border-radius: 24px;
+      padding: 3.5rem;
+      border: 1px solid var(--blush);
+      box-shadow: 0 8px 40px rgba(200,150,62,.1);
+      text-align: left;
+    }
+    .letter-inner .letter-top {
+      font-family: 'Raleway', sans-serif;
+      font-size: .78rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .letter-inner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--rose);
+      margin-bottom: 1.5rem;
+    }
+    .letter-inner p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--soft);
+      margin-bottom: 1.2rem;
+    }
+    .letter-inner .signature {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-top: 2rem;
+    }
+
+    /* ── FINAL BANNER ── */
+    .finale {
+      padding: 8rem 1.5rem;
+      background: linear-gradient(135deg, var(--rose) 0%, #a33060 100%);
+      text-align: center;
+      color: #fff;
+    }
+    .finale h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 7vw, 5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .finale p {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      opacity: .85;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+    .finale .big-emoji {
+      font-size: clamp(3rem, 10vw, 6rem);
+      display: block;
+      margin: 2rem 0 0;
+      animation: pulse 1.8s ease infinite;
+    }
+
+    /* ── UTILITY ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 500px) {
+      .letter-inner { padding: 2rem 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FALLING PETALS -->
+<div class="petals" id="petals"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="eyebrow">Сегодня особенный день</span>
+  <h1>С Днём<br/><em>Рождения,</em><br/>Мамочка!</h1>
+  <p class="hero-sub">Ты — моё самое главное сокровище</p>
+  <span class="heart-divider">🌸</span>
+  <p class="hero-msg">
+    Этот день создан специально для тебя — самой тёплой, самой любящей,
+    самой удивительной мамы на свете. Пусть каждый миг сегодня будет
+    наполнен радостью и нежностью.
+  </p>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    прокрути вниз
+  </div>
+</section>
+
+<!-- WISHES -->
+<section class="wishes">
+  <h2 class="section-title">Мои пожелания тебе</h2>
+  <div class="wishes-grid">
+    <div class="wish-card">
+      <span class="wish-icon">💖</span>
+      <h3>Здоровье</h3>
+      <p>Пусть каждое утро приносит бодрость и силы, а врачи знакомы тебе лишь как добрые знакомые.</p>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">☀️</span>
+      <h3>Радость</h3>
+      <p>Пусть каждый день дарит поводы улыбнуться, а солнце светит даже в пасмурную погоду.</p>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">🌺</span>
+      <h3>Любовь</h3>
+      <p>Пусть рядом всегда будут те, кто дорог, и их забота согревает тебя каждый день.</p>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">✨</span>
+      <h3>Мечты</h3>
+      <p>Пусть исполняются самые заветные желания, а жизнь удивляет приятными сюрпризами.</p>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">🕊️</span>
+      <h3>Покой</h3>
+      <p>Пусть в сердце царит мир и спокойствие, а всё беспокойство уходит без следа.</p>
+    </div>
+    <div class="wish-card">
+      <span class="wish-icon">🎉</span>
+      <h3>Счастье</h3>
+      <p>Пусть жизнь будет яркой и насыщенной, полной праздников больших и маленьких.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter">
+  <div class="letter-inner">
+    <div class="letter-top">Письмо от всего сердца</div>
+    <h2>Дорогая мамочка,</h2>
+    <p>
+      Слова порой не могут передать, как много ты значишь для меня. Ты давала мне тепло,
+      когда было холодно, поддержку, когда казалось, что сил не осталось,
+      и веру в меня, когда я сам в себя не верил.
+    </p>
+    <p>
+      Ты научила меня видеть красоту в простых вещах, ценить каждый момент
+      и никогда не сдаваться. Всё лучшее, что есть во мне, — от тебя.
+    </p>
+    <p>
+      В этот день я желаю тебе того же, что ты столько лет дарила мне:
+      безграничной любви, тёплых объятий и ощущения, что ты нужна и любима —
+      потому что это именно так.
+    </p>
+    <div class="signature">С любовью навсегда — твой ребёнок 🌸</div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale">
+  <h2>Ты — лучшая<br/>мама в мире!</h2>
+  <p>Пусть этот день будет таким же особенным, как ты сама.</p>
+  <span class="big-emoji">🎂</span>
+</section>
+
+<script>
+  // Generate falling petals
+  const container = document.getElementById('petals');
+  const colors = ['#D9517E','#F7A8C0','#F4C2D0','#E8839F','#FADADD','#C8963E'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.width  = (12 + Math.random() * 14) + 'px';
+    p.style.height = (16 + Math.random() * 16) + 'px';
+    p.style.animationDuration  = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay     = (Math.random() * 10) + 's';
+    p.style.borderRadius = Math.random() > .5 ? '50% 0 50% 0' : '0 50% 0 50%';
+    container.appendChild(p);
+  }
+
+  // Intersection observer for section fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.wish-card, .letter-inner').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity .7s ease, transform .7s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
